@@ -411,8 +411,8 @@
       <!-- Mode Topik Materi / Pemecahan Rumus -->
       <div id="topic-workspace-panel" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-        <!-- RIGHT COLUMN: Input Rumus, Scan Gambar & Symbolab-Style Keyboard -->
-        <div class="lg:col-span-5 lg:order-2 space-y-5">
+        <!-- KOLOM KIRI: Input Rumus, Scan Gambar & Symbolab-Style Keyboard -->
+        <div class="workspace-input-column lg:col-span-5 lg:order-1 space-y-5">
           <div class="bg-[#1c1c1c] border border-[#2a2a2a] p-5">
             <div class="flex items-center justify-between mb-3">
               <span class="text-xs font-mono uppercase tracking-widest text-neutral-200 font-bold">Kolom Pengisian Soal Rumus</span>
@@ -469,17 +469,6 @@
             </div>
 
 
-          </div>
-
-          <!-- RIWAYAT PERHITUNGAN (Bisa Dihitung Ulang) -->
-          <div id="topic-history-panel" class="bg-[#1c1c1c] border border-[#2a2a2a] p-4 space-y-2.5">
-            <div class="flex items-center justify-between border-b border-[#2a2a2a] pb-2">
-              <span class="text-[11px] font-mono uppercase tracking-widest text-white font-bold">Riwayat Perhitungan</span>
-              <button type="button" onclick="clearTopicHistory()" class="text-[10px] font-mono text-neutral-400 hover:text-[#ff8c52] uppercase">Hapus Semua</button>
-            </div>
-            <div id="topic-history-list" class="space-y-1.5 max-h-44 overflow-y-auto pr-1 text-xs font-mono text-neutral-400">
-              <div>Belum ada riwayat perhitungan.</div>
-            </div>
           </div>
 
           <!-- FULL SYMBOLAB-STYLE KEYBOARD -->
@@ -567,8 +556,8 @@
           </div>
         </div>
 
-        <!-- LEFT COLUMN: Visualisasi Multi-Soal, Animasi Langkah, Rangkuman & Penjelasan Rinci -->
-        <div class="lg:col-span-7 lg:order-1 space-y-5">
+        <!-- KOLOM KANAN: Hasil, Grafik, Animasi Langkah & Penjelasan Rinci -->
+        <div class="workspace-results-column lg:col-span-7 lg:order-2 space-y-5">
           <!-- MULTI-SOAL CONTAINER (Aktif saat input > 1 baris) -->
           <div id="multi-results-wrapper" class="hidden space-y-4">
             <div class="flex items-center justify-between bg-[#1c1c1c] border border-[#2a2a2a] px-4 py-2.5">
@@ -661,6 +650,17 @@
               <div id="detail-final" class="font-mono text-sm md:text-base font-bold text-white">-</div>
             </div>
           </div>
+          </div>
+
+          <!-- RIWAYAT PERHITUNGAN: dikelompokkan bersama area hasil -->
+          <div id="topic-history-panel" class="bg-[#1c1c1c] border border-[#2a2a2a] p-4 space-y-2.5">
+            <div class="flex items-center justify-between border-b border-[#2a2a2a] pb-2">
+              <span class="text-[11px] font-mono uppercase tracking-widest text-white font-bold">Riwayat Perhitungan</span>
+              <button type="button" onclick="clearTopicHistory()" class="text-[10px] font-mono text-neutral-400 hover:text-[#ff8c52] uppercase">Hapus Semua</button>
+            </div>
+            <div id="topic-history-list" class="space-y-1.5 max-h-44 overflow-y-auto pr-1 text-xs font-mono text-neutral-400">
+              <div>Belum ada riwayat perhitungan.</div>
+            </div>
           </div>
         </div>
 
@@ -3494,7 +3494,7 @@ solveFormula=function(){
  if(currentSteps.length){renderStepsUpTo(visibleStepIndex=currentSteps.length-1)}};
 function openMenu(i){menu=i;const M=MENUS[i],$=id=>document.getElementById(id);setCalcHeader(M.t,'Menu '+(i+1));setCalcMode('topic');
  $('formula-input').value=M.ex[0];$('formula-input').placeholder=M.ex.join('\n');
- let box=$('menu-examples');if(!box){box=document.createElement('div');box.id='menu-examples';box.style.cssText='display:flex;flex-wrap:wrap;gap:6px';$('topic-history-panel').before(box)}
+ let box=$('menu-examples');if(!box){box=document.createElement('div');box.id='menu-examples';box.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin-top:10px';$('formula-input').parentElement.appendChild(box)}
  box.innerHTML='';M.ex.forEach(x=>{const b=document.createElement('button');b.className='sym-key';b.style.padding='4px 8px';b.textContent=x;b.onclick=()=>{$('formula-input').value=x;solveFormula()};box.appendChild(b)});
  navigateTo('calc');solveFormula()}
 window.addEventListener('DOMContentLoaded',()=>{
@@ -3711,7 +3711,7 @@ const CONTOH=['<path d="M5 30h190"/><path d="M70 30h70" stroke-width="6"/><circl
  '<path d="M5 40h190M60 4v52M70 6q40 80 80 0"/><path d="M10 54L190 8" stroke-dasharray="4 4"/>'];
 window.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('#page-menu .grid > *').forEach((d,i)=>{d.innerHTML=svg('0 0 32 32',LOGO[i],40)+`<h3 class="text-xl font-bold" style="margin:12px 0">${esc(MENUS[i].t)}</h3>`+svg('0 0 200 58',CONTOH[i],'100%')+`<p class="topic-desc text-sm font-mono">${esc(MENUS[i].ex[0])}</p>`})});
 /* fitur tambahan: petunjuk format, cek nilai x, simpan PDF */
-const FORMAT=['Contoh: 2x+5 >= 3x-4','Contoh: |2x+1| >= 7','Contoh: y = 2x-4'];
+const FORMAT=['Contoh: 2x+5 >= 3x-4 · (x-1)(x+3) < 0 · (2x-1)/(x-4) <= 0','Contoh: |2x+1| >= 7 · |x-1| < |x+3|','Contoh: y = 2x-4 · x = y^2-1 · y = sin(x-t) · y = x^2 ; y = x+2'];
 const _open=openMenu;
 openMenu=i=>{_open(i);let a=document.getElementById('alat');if(!a){a=document.createElement('div');a.id='alat';a.className='font-mono text-sm';document.getElementById('formula-input').after(a)}
  a.innerHTML=`<p style="color:#aaa;margin:6px 0">${esc(FORMAT[i])}<br>Desimal pakai titik, pangkat pakai ^, satu soal per baris.</p><label>Cek x = <input id="cek-x" size="7" style="background:#121212;border:1px solid #444;padding:4px"></label> <button class="sym-key" id="cek" style="display:inline-block">Cek</button> <button class="sym-key" id="pdf" style="display:inline-block">Cetak / simpan PDF</button><div id="cek-out"></div>`;
@@ -3902,7 +3902,7 @@ const S0=solveFormula;solveFormula=()=>{const i=$('formula-input');i.value=i.val
 <script>
 (()=>{const $=id=>document.getElementById(id);
 /* keyboard per menu: [label, teks, mundurKursor] */
-const UMUM='7 8 9 ( ) ⌫ 4 5 6 + - *  1 2 3 / ^ . 0'.split(/ +/).map(k=>[k,k]),A=[['x','x'],['x²','²'],['x³','³'],['1/x','1/()',1],['∛','cbrt()',1],['e','e'],['xⁿ','^'],['a/b','()/()',4],['√','sqrt()',1],['π','pi']],
+const UMUM='7 8 9 ( ) ⌫ 4 5 6 + - *  1 2 3 / ^ . 0'.split(/ +/).map(k=>[k,k]),A=[['x','x'],['x²','^2'],['x³','^3'],['1/x','1/()',1],['∛','cbrt()',1],['e','e'],['xⁿ','^'],['a/b','()/()',4],['√','sqrt()',1],['π','pi']],
 F=[['sin','sin()',1],['cos','cos()',1],['tan','tan()',1],['ln','ln()',1],['log','log()',1],['eˣ','e^()',1]],R=[['<','<'],['>','>'],['≤','<='],['≥','>='],['dan',' dan '],['atau',' atau ']],
 KHUSUS=[[...R,...A,...F],[['|x|','||',1],...R,...A,...F],[['y=','y = '],['x=','x = '],['=','='],['y','y'],['t','t'],[';','; '],['garis','y = 2x + 1'],['lingkaran','x^2 + y^2 = 25'],['gelombang','y = sin(x - t)'],...A,...F]];
 function papan(){const kb=$('virtual-keyboard');if(!kb)return;kb.innerHTML='<b>Simbol &amp; fungsi</b><div id="kbd" class="kg"></div><b>Angka &amp; operator</b><div id="kbu" class="kg"></div>';const g=$('kbd'),g2=$('kbu'),i=$('formula-input');
@@ -3939,12 +3939,6 @@ const C6=compute;compute=l=>{if(menu===G&&isSama(l))try{const R=l.split('=').map
  else if(tetap){const kiri=ev(a,.3);ans='Persamaan SALAH: tidak ada x real yang memenuhi';ket=`Ruas kiri − ruas kanan selalu ${num(d[0])}. Di x = 0.3 ruas kiri = ${num(kiri)}, ruas kanan = ${num(ev(b,.3))}.`}
  else{const r=critical(v=>ev(h,v)).filter(v=>Math.abs(ev(h,v))<1e-6).sort((a,b)=>Math.abs(a)-Math.abs(b)).slice(0,12).sort((a,b)=>a-b);ans=r.length?'x = '+r.map(num).join(', '):'Tidak ditemukan akar real';ket='Akar dicari secara numerik dari ruas kiri − ruas kanan = 0.'}
  const g=plot;return{answer:ans,fs:[{n:a,name:'kiri'}],pts:[],steps:[['Persamaan',esc(l)],['Pemeriksaan',ket],['Kesimpulan',ans]]}}catch(e){return{err:e.message}}return C6(l)};
-async function scanAI(file,key){const c=await createImageBitmap(file),k=Math.min(1,1500/Math.max(c.width,c.height)),o=document.createElement('canvas');o.width=c.width*k;o.height=c.height*k;o.getContext('2d').drawImage(c,0,0,o.width,o.height);
- const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-6',max_tokens:1000,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:o.toDataURL('image/jpeg',.92).split(',')[1]}},{type:'text',text:`Salin soal matematika di gambar persis apa adanya (jangan diperbaiki atau diselesaikan), untuk menu "${MENUS[menu].t}". Satu soal per baris, maksimal 5. Tulis linear: ^ pangkat, / per dengan kurung lengkap, |x| nilai mutlak, <= >=, sqrt(), cosh(x)^2. Balas hanya soalnya.`}]}]})});
- if(!r.ok)throw Error('Scan AI gagal ('+r.status+'). Periksa kunci API.');return(await r.json()).content.map(q=>q.text||'').join('').trim()}
-const HU=handleImageUpload;handleImageUpload=async e=>{const f=e.target.files?.[0];let key='';try{key=localStorage.getItem('kunciAI')||''}catch{}if(!f||!key)return HU(e);e.target.value='';const st=$('formula-input'),lama=st.value;st.value='Membaca gambar…';
- try{st.value=await scanAI(f,key);solveFormula()}catch(x){st.value=lama;alert(x.message)}};
-document.querySelectorAll('input[type=file]').forEach(i=>i.onchange=e=>handleImageUpload(e));
 /* simpan gambar halaman perhitungan: laporan terang berisi grafik, rumus, penjelasan, tabel */
 async function laporan(){const akar=$('multi-results-wrapper').classList.contains('hidden')?$('summary-box').parentElement.parentElement:$('multi-results-container'),W=800,item=[];
  const jalan=e=>{if(['BUTTON','INPUT','TEXTAREA','SELECT','SCRIPT','STYLE'].includes(e.tagName)||e.classList.contains('hidden')||e.id==='kbd'||getComputedStyle(e).display==='none')return;
@@ -3960,7 +3954,7 @@ async function laporan(){const akar=$('multi-results-wrapper').classList.contain
    if(im.width){const h=im.height*(W-60)/im.width;x.fillStyle='#121212';x.fillRect(30,y-10,W-60,h);x.drawImage(im,30,y-10,W-60,h);y+=h+20}}}
  const h=document.createElement('canvas');h.width=W;h.height=Math.min(y+20,12000);h.getContext('2d').drawImage(o,0,0);const a=document.createElement('a');a.href=h.toDataURL();a.download='laporan-penyelesaian.png';a.click()}
 const S6=solveFormula;solveFormula=()=>{S6();if($('simpan-lap'))return;const b=document.createElement('button');b.id='simpan-lap';b.className='sym-key';b.style.width='100%';b.textContent='Simpan gambar';b.onclick=laporan;$('multi-results-wrapper').before(b)};
-const ai=document.createElement('button');ai.className='sym-key';ai.textContent='Atur scan AI';ai.onclick=()=>{const k=prompt('Kunci API Anthropic (disimpan hanya di HP ini, kosongkan untuk menghapus):');if(k!==null)try{localStorage.setItem('kunciAI',k.trim())}catch{}};$('formula-input').after(ai);
+try{localStorage.removeItem('kunciAI')}catch{}
 /* log2, indeks bawah, kalimat soal, batas palsu eksponen */
 const P11=parse;parse=t=>P11(String(t).replace(/log(?:_?2|₂)\s*\(/gi,'(1.4426950408889634)ln(').replace(/log(?:_?2|₂)\s*x/gi,'((1.4426950408889634)ln(x))').replace(/([a-z])[₀-₉ₙ]+(?=\s*[(=])/gi,'$1'));
 const bersihSoal=l=>/^\s*(\d{1,3}\.\s*)?(selesaikan|tentukan|cari|carilah|sketsa|sketsalah|gambar|analisis)/i.test(l)?l.replace(/^.*\b(selesaikan|memenuhi|dari|pertaksamaan|grafik|kurva)\b:?\s*/i,'').replace(/\s+(untuk|pada|dengan|dan (tentukan|sketsa|hitung))\b.*$/i,'').replace(/\.\s*$/,''):l;
@@ -3972,20 +3966,41 @@ const SF11=solveFormula;solveFormula=()=>{const i=document.getElementById('formu
 /* tombol simbol tambahan */
 const TBH=[['xʸ','^()',1],['xₙ','ₙ'],['₁','₁'],['₂','₂'],['cosh','cosh()',1],['sinh','sinh()',1],['tanh','tanh()',1],['sech','sech()',1],['arsinh','arsinh()',1],['arcosh','arcosh()',1],['asin','asin()',1],['acos','acos()',1],['atan','atan()',1],['log₂','log2()',1],['logₐ','ln()/ln()',7],['⌊x⌋','floor()',1],['|x|','||',1],[',', ','],['[ ]','()',1]];
 KHUSUS.forEach(k=>TBH.forEach(t=>{if(!k.some(q=>q[0]===t[0]))k.push(t)}));
-/* penjelasan lengkap oleh AI, untuk bukti, parameter, dan soal cerita */
-const bAI=document.createElement('button');bAI.className='sym-key';bAI.style.width='100%';bAI.textContent='Jelaskan dengan AI';
-bAI.onclick=async()=>{const q=document.getElementById('formula-input').value.trim();let k='';try{k=localStorage.getItem('kunciAI')||''}catch{}if(!q)return;if(!k)return alert('Isi dulu kunci API lewat tombol "Atur scan AI".');
- let d=document.getElementById('jawab-ai');if(!d){d=document.createElement('div');d.id='jawab-ai';d.className='bg-[#1c1c1c] border border-[#2a2a2a] p-4 text-neutral-200 text-sm';d.style.whiteSpace='pre-wrap';bAI.after(d)}d.textContent='Sedang mengerjakan…';bAI.disabled=true;
- try{const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-6',max_tokens:6000,system:'Jawab dalam bahasa Indonesia, teks biasa tanpa LaTeX. Untuk tiap soal tulis rumus yang dipakai, langkah rinci, jawaban akhir, dan cek ulang hasilnya. Jika pernyataan pada soal salah, katakan dengan jelas.',messages:[{role:'user',content:q}]})});
-  if(!r.ok)throw Error('Gagal ('+r.status+'). Periksa kunci API.');const j=await r.json();d.textContent='Jawaban AI (periksa kembali):\n\n'+j.content.map(c=>c.text||'').join('')+(j.stop_reason==='max_tokens'?'\n\n[Terpotong. Kirim lebih sedikit soal sekaligus.]':'')}catch(e){d.textContent=e.message}bAI.disabled=false};
-document.getElementById('multi-results-wrapper').before(bAI);
 /* buang titik uji yang bukan akar, bukan batas domain, dan tidak mengubah tanda */
 const C12=critical;critical=f=>{const r=C12(f);return menu<G?r.filter(x=>{const y=f(x),a=f(x-1e-6),b=f(x+1e-6);return !Number.isFinite(y)||!Number.isFinite(a)||!Number.isFinite(b)||Math.abs(y)<1e-6||Math.abs(y)>1e6||a*b<=0}):r};
 /* ringkas: simbol lanjutan dilipat, tombol aksi berjajar */
 const PP=papan;papan=()=>{PP();const g=$('kbd');if(!g)return;const extra=[...g.children].filter(b=>TBH.some(t=>t[0]===b.textContent));extra.forEach(b=>b.style.display='none');
  const m=document.createElement('button');m.type='button';m.className='sym-key';m.textContent='Lainnya ▾';m.onclick=()=>{const buka=extra[0].style.display==='none';extra.forEach(b=>b.style.display=buka?'':'none');m.textContent=buka?'Tutup ▴':'Lainnya ▾'};g.appendChild(m)};
 const SF13=solveFormula;solveFormula=()=>{SF13();let d=$('aksi');if(!d){d=document.createElement('div');d.id='aksi';d.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px';$('multi-results-wrapper').before(d)}
- ['btn3d','simpan-lap','salin'].forEach(k=>{const b=$(k);if(b)d.appendChild(b)});d.appendChild(bAI);const j=$('jawab-ai');if(j)d.after(j)};
+ ['btn3d','simpan-lap','salin'].forEach(k=>{const b=$(k);if(b)d.appendChild(b)});};
+/* simbol tambahan; contoh garis/lingkaran/gelombang dibuang */
+for(let i=KHUSUS[2].length-1;i>=0;i--)if(/^(garis|lingkaran|gelombang)$/i.test(KHUSUS[2][i][0]))KHUSUS[2].splice(i,1);
+['∅','∞','-∞','≠','Δ','○','●','∈','∉','∪','∩','→','←','↑','↓','ω','φ'].forEach(c=>{const t=[c,c];TBH.push(t);KHUSUS.forEach(k=>k.push(t))});
+/* parameter gelombang A, k, v, ω, φ */
+const PAR={A:1,k:1,v:1,'ω':3,'φ':0};
+const adaPar=t=>/[ωφϕ]|vt|A\s*(sech|sin|cos|\()|k\s*\(x/.test(t);
+const P14=parse;parse=t=>{t=String(t);if(adaPar(t))t=t.replace(/asinh|acosh|asin|acos|atan|sech|csch|coth|sinh|cosh|tanh|sin|cos|tan|sqrt|abs|exp|log|ln|pi|[Akvωφϕ]/g,m=>{const k=m==='ϕ'?'φ':m;return k in PAR?'('+PAR[k]+')':m});return P14(t)};
+function analisis(){let d=$('analisis');const L=$('formula-input').value.split('\n').map(q=>q.trim()).filter(q=>q.includes('=')&&adaPar(q));
+ if(menu!==G||!L.length){d?.remove();return}
+ if(!d){d=document.createElement('div');d.id='analisis';d.className='bg-[#1c1c1c] border border-[#2a2a2a] p-4 mb-3 text-neutral-200 text-sm';$('multi-results-wrapper').before(d)}
+ const {A,k,v}=PAR,w=PAR['ω'],f=PAR['φ'],r=n=>+n.toFixed(4),blok=(j,t)=>`<div style="border-left:2px solid #f25f1c;padding:4px 8px;margin:8px 0"><b>${j}</b><div>${t}</div></div>`;
+ let h='<b>Analisis gelombang</b><div>Parameter (boleh diubah): '+Object.keys(PAR).map(n=>`<label style="margin-right:8px">${n} = <input data-p="${n}" value="${PAR[n]}" inputmode="decimal" style="width:4.5em;background:#121212;border:1px solid #333;color:#fff;padding:4px"></label>`).join('')+'</div>';
+ L.forEach((q,i)=>{const kiri=/x\s*[-−]\s*vt/.test(q),kanan=/x\s*\+\s*vt/.test(q);
+  h+=blok(`Gelombang ${i+1}: ${esc(q)}`,(kiri||kanan?`Bergerak ke <b>${kiri?'kanan (+x)':'kiri (−x)'}</b> dengan laju |v| = ${r(Math.abs(v))}, karena fasenya (x ${kiri?'−':'+'} vt).<br>`:'')+(/sech/.test(q)?`Selubung: ±|A| sech(k(x ${kiri?'−':'+'} vt)), puncak |A| = ${r(Math.abs(A))}. Bentuknya pulsa (paket gelombang), menuju 0 jauh dari pusat.<br>`:'')+(w&&v?`Panjang gelombang pembawa λ = 2π/ω = ${r(2*Math.PI/Math.abs(w))}; frekuensi sudut ω·v = ${r(w*v)}; periode T = 2π/|ωv| = ${r(2*Math.PI/Math.abs(w*v))}.`:''))});
+ if(L.length===2&&L.every(q=>/sech/.test(q)&&/cos/.test(q))){try{const [a,b]=L.map(q=>parse(q.slice(q.indexOf('=')+1))),G2=x=>2*A*Math.sin(f/2)*Math.sin(w*x+f/2)/Math.cosh(k*x);
+   T=0;const cocok=[-2,-.7,.3,1.1,2.4].every(x=>Math.abs(ev(a,x)+ev(b,x)-G2(x))<1e-6);
+   if(cocok)h+=blok('Superposisi u = u₁ + u₂','u = A sech(k(x−vt)) cos(ω(x−vt)) − A sech(k(x+vt)) cos(ω(x+vt)+φ)')
+    +blok('Saat t = 0','cos α − cos(α+φ) = 2 sin(α+φ/2) sin(φ/2), maka<br>u(x,0) = 2A sin(φ/2) sech(kx) sin(ωx + φ/2)<br>'+(Math.abs(Math.sin(f/2))<1e-9?'Karena sin(φ/2) = 0: <b>saling meniadakan total</b> di seluruh x.':`Amplitudo gabungan: 2|A sin(φ/2)| = ${r(Math.abs(2*A*Math.sin(f/2)))}.`))
+    +blok('Di x = 0','u(0,t) = 2A sin(φ/2) sech(kvt) sin(ωvt + φ/2)<br>'+(Math.abs(Math.sin(f/2))<1e-9?'x = 0 selalu menjadi simpul (u = 0 untuk semua t).':'Simpul saat ωvt + φ/2 = nπ, n bilangan bulat.'))
+    +blok('Saat |t| besar','Kedua pulsa terpisah, masing-masing kembali ke bentuk semula dan terus bergerak berlawanan arah.')}catch(e){}T=0}
+ d.innerHTML=h;d.querySelectorAll('[data-p]').forEach(e=>e.onchange=()=>{const n=Number(e.value.replace(',','.'));if(Number.isFinite(n))PAR[e.dataset.p]=n;solveFormula()})}
+const SF14=solveFormula;solveFormula=()=>{const i=$('formula-input');if(/(^|\n)u\s*[sz2₂]\s*\(x/.test(i.value))i.value=i.value.replace(/(^|\n)u\s*[sz2₂]\s*\(x/g,'$1u₂(x').replace(/(^|\n)u\s*\(x/,'$1u₁(x');i.value=i.value.split('\n').map(l=>{if(menu<G){l=l.replace(/∪/g,' atau ').replace(/∩/g,' dan ');const m=l.split('≠');if(m.length===2)l=`${m[0]}<${m[1]} atau ${m[0]}>${m[1]}`}return l}).join('\n');SF14();analisis()};
+/* yang masuk ke kolom soal sama dengan yang tertulis di tombol */
+const PETA={'x²':'²','x³':'³','1/x':'1/','∛':'∛(','xⁿ':'^','xʸ':'^','a/b':'/','√':'√(','π':'π','eˣ':'e^','≤':'≤','≥':'≥','|x|':'||','⌊x⌋':'⌊⌋','[ ]':'[]','xₙ':'ₙ','log₂':'log₂('};
+KHUSUS.forEach(k=>{for(let i=k.length-1;i>=0;i--){const l=k[i][0];if(l==='logₐ'){k.splice(i,1);continue}if(l==='xₙ'){k[i]=['ₙ','ₙ'];continue}
+ const t=PETA[l]||(/^(sin|cos|tan|ln|log|sech|cosh|sinh|tanh|arsinh|arcosh|asin|acos|atan)$/.test(l)?l+'(':null);if(t)k[i]=[l,t,l==='|x|'||l==='⌊x⌋'||l==='[ ]'?1:0]}});
+for(let i=TBH.length-1;i>=0;i--){if(TBH[i][0]==='logₐ')TBH.splice(i,1);else if(TBH[i][0]==='xₙ')TBH[i]=['ₙ','ₙ']}
+const P15=parse;parse=t=>P15(String(t).replace(/\[/g,'(').replace(/\]/g,')'));
 /* pasang sebagai aplikasi (perlu dibuka lewat https) */
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();if($('pasang'))return;const d=document.createElement('div');d.id='pasang';d.innerHTML='<span>Pasang Calculus Solve di HP ini?</span><span><button id="ya"><b>Unduh</b></button>&nbsp;&nbsp;<button id="tdk">Nanti</button></span>';document.body.appendChild(d);
@@ -4001,4 +4016,112 @@ function rapikan(l,m){l=l.replace(/^\s*(\d{1,2}[.)]|[a-eA-E]\))\s+/,'').replace(
 </script>
 <style>@media(max-width:768px){div:has(>button[onclick="navigateTo('home')"]){justify-content:center!important;left:0;right:0;text-align:center}button[onclick="navigateTo('home')"]{margin:0 auto;text-align:center!important}}</style>
 <style>/* minimalis */#page-calc [class*="bg-[#1c1c1c]"],#page-3d [data-i=grid]>div{border:0!important;border-radius:14px}#page-calc .sym-key{border-color:transparent;border-radius:8px}#detected-type,#summary-text,#calc-kicker{display:none}#page-calc [class*=uppercase]{letter-spacing:0!important;text-transform:none!important}</style>
+<script>
+/* scan: balik gambar berlatar gelap, perbesar, rapikan huruf Yunani dan indeks */
+siapkan=async function(file){const b=await createImageBitmap(file),k=Math.min(3,Math.max(1,2000/b.width)),c=document.createElement('canvas'),P=40;c.width=b.width*k+2*P;c.height=b.height*k+2*P;const x=c.getContext('2d');
+ x.drawImage(b,P,P,b.width*k,b.height*k);const im=x.getImageData(P,P,c.width-2*P,c.height-2*P),d=im.data;let n=0;for(let i=0;i<d.length;i+=4){d[i]=d[i+1]=d[i+2]=.3*d[i]+.59*d[i+1]+.11*d[i+2];n+=d[i]}
+ const gelap=n/(d.length/4)<128;if(gelap)for(let i=0;i<d.length;i+=4)d[i]=d[i+1]=d[i+2]=255-d[i];x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.putImageData(im,P,P);return c};
+const RP=rapikan;rapikan=function(l,m){l=RP(l,m).replace(/[—–−]/g,'-');
+ if(/(sech|sin|cos)\s*\(/.test(l)&&/vt|\(x,\s*t\)/.test(l))l=l.replace(/\bw\s*\(/g,'ω(').replace(/[¢@]|\bo\)/g,c=>c==='o)'?'φ)':'φ').replace(/\(\s*[a-z]{1,2}\s*([+-])\s*vt\s*\)/g,'(x $1 vt)').replace(/^u[il|]?\s*\(/,'u(');
+ return l};
+</script>
+<style>
+#page-calc,#page-3d{padding:10px 8px 32px!important}
+#page-calc>div,#page-3d>div{max-width:100%!important}
+#topic-workspace-panel,#page-3d [data-i=grid]{gap:8px!important}
+#topic-workspace-panel [class*="bg-[#1c1c1c]"],#page-3d [class*="bg-[#1c1c1c]"]{padding:10px!important}
+#formula-input{width:100%!important}
+@media(min-width:1024px){
+  #topic-workspace-panel{
+    display:grid!important;
+    grid-template-columns:minmax(310px,.92fr) minmax(0,1.8fr)!important;
+    align-items:start;
+    gap:14px!important;
+  }
+  #topic-workspace-panel>.workspace-input-column{
+    order:1!important;
+    grid-column:1!important;
+    min-width:0;
+  }
+  #topic-workspace-panel>.workspace-results-column{
+    order:2!important;
+    grid-column:2!important;
+    min-width:0;
+  }
+  #page-3d .lg\:col-span-4{grid-column:span 3/span 3!important}
+  #page-3d .lg\:col-span-8{grid-column:span 9/span 9!important}
+}
+#topic-workspace-panel .workspace-input-column,
+#topic-workspace-panel .workspace-results-column{min-width:0}
+#formula-input{
+  width:100%!important;
+  min-height:156px;
+  line-height:1.7;
+  border-color:#383838!important;
+}
+#formula-input:focus{border-color:#f25f1c!important;box-shadow:0 0 0 2px rgba(242,95,28,.12)}
+#topic-workspace-panel .workspace-input-column>div,
+#topic-workspace-panel .workspace-results-column>div{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+#topic-workspace-panel #visual-container{min-height:260px;overflow:auto}
+#topic-workspace-panel #steps-container{max-height:420px!important}
+@media(max-width:1023px){
+  #topic-workspace-panel{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  #topic-workspace-panel>.workspace-input-column,
+  #topic-workspace-panel>.workspace-results-column{order:initial!important;grid-column:1!important}
+  #formula-input{min-height:130px}
+}
+#page-3d canvas{height:min(72vh,640px)!important}
+</style>
+
+<!-- FIX FINAL: mode kalkulator dan workspace tidak boleh tampil bersamaan -->
+<style id="calculus-layout-visibility-fix">
+  /* Selector ID + .hidden mengalahkan aturan display:grid!important sebelumnya. */
+  #standard-calc-panel.hidden,
+  #topic-workspace-panel.hidden {
+    display: none !important;
+  }
+
+  /* Mode materi: input dan hasil berdampingan pada desktop. */
+  @media (min-width: 1024px) {
+    #topic-workspace-panel:not(.hidden) {
+      display: grid !important;
+      grid-template-columns: minmax(300px, 0.92fr) minmax(0, 1.8fr) !important;
+      align-items: start;
+      gap: 16px !important;
+    }
+    #topic-workspace-panel:not(.hidden) > .workspace-input-column {
+      grid-column: 1 !important;
+      min-width: 0;
+    }
+    #topic-workspace-panel:not(.hidden) > .workspace-results-column {
+      grid-column: 2 !important;
+      min-width: 0;
+    }
+  }
+
+  /* Kalkulator scientific memakai lebar yang nyaman dan tidak ikut grid workspace. */
+  #standard-calc-panel:not(.hidden) {
+    display: block !important;
+    width: min(100%, 920px);
+    margin-inline: auto;
+  }
+
+  /* Tablet/HP: susun vertikal agar kontrol tidak terjepit. */
+  @media (max-width: 1023px) {
+    #topic-workspace-panel:not(.hidden) {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: 12px !important;
+    }
+    #topic-workspace-panel:not(.hidden) > .workspace-input-column,
+    #topic-workspace-panel:not(.hidden) > .workspace-results-column {
+      grid-column: 1 !important;
+      min-width: 0;
+    }
+  }
+</style>
+
 </body></html>
