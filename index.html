@@ -409,10 +409,10 @@
       </div>
 
       <!-- Mode Topik Materi / Pemecahan Rumus -->
-      <div id="topic-workspace-panel" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div id="topic-workspace-panel" class="workspace-layout grid grid-cols-1 lg:grid-cols-12 gap-6">
 
         <!-- KOLOM KIRI: Input Rumus, Scan Gambar & Symbolab-Style Keyboard -->
-        <div class="workspace-input-column lg:col-span-5 lg:order-1 space-y-5">
+        <div class="workspace-input-column lg:col-span-5 lg:order-1 space-y-5 min-w-0">
           <div class="bg-[#1c1c1c] border border-[#2a2a2a] p-5">
             <div class="flex items-center justify-between mb-3">
               <span class="text-xs font-mono uppercase tracking-widest text-neutral-200 font-bold">Kolom Pengisian Soal Rumus</span>
@@ -554,10 +554,26 @@
               <button type="button" class="sym-key-solve col-span-2" onclick="solveFormula()">↵ SOLVE</button>
             </div>
           </div>
+          <!-- RIWAYAT PERHITUNGAN: jendela lipat di bawah kolom input -->
+          <details id="topic-history-panel" class="history-window bg-[#1c1c1c] border border-[#2a2a2a]">
+            <summary class="history-window-summary flex items-center justify-between gap-3 px-4 py-3 cursor-pointer select-none">
+              <span class="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-white font-bold">
+                <span class="history-chevron" aria-hidden="true">▸</span>
+                Riwayat Perhitungan
+              </span>
+              <span class="flex items-center gap-3">
+                <span id="topic-history-count" class="text-[10px] font-mono text-neutral-500">Daftar soal</span>
+                <button type="button" onclick="event.preventDefault(); clearTopicHistory()" class="text-[10px] font-mono text-neutral-400 hover:text-[#ff8c52] uppercase">Hapus Semua</button>
+              </span>
+            </summary>
+            <div id="topic-history-list" class="history-window-list space-y-1.5 max-h-64 overflow-y-auto px-4 pb-4 text-xs font-mono text-neutral-400">
+              <div>Belum ada riwayat perhitungan.</div>
+            </div>
+          </details>
         </div>
 
         <!-- KOLOM KANAN: Hasil, Grafik, Animasi Langkah & Penjelasan Rinci -->
-        <div class="workspace-results-column lg:col-span-7 lg:order-2 space-y-5">
+        <div class="workspace-results-column lg:col-span-7 lg:order-2 space-y-5 min-w-0">
           <!-- MULTI-SOAL CONTAINER (Aktif saat input > 1 baris) -->
           <div id="multi-results-wrapper" class="hidden space-y-4">
             <div class="flex items-center justify-between bg-[#1c1c1c] border border-[#2a2a2a] px-4 py-2.5">
@@ -652,16 +668,6 @@
           </div>
           </div>
 
-          <!-- RIWAYAT PERHITUNGAN: dikelompokkan bersama area hasil -->
-          <div id="topic-history-panel" class="bg-[#1c1c1c] border border-[#2a2a2a] p-4 space-y-2.5">
-            <div class="flex items-center justify-between border-b border-[#2a2a2a] pb-2">
-              <span class="text-[11px] font-mono uppercase tracking-widest text-white font-bold">Riwayat Perhitungan</span>
-              <button type="button" onclick="clearTopicHistory()" class="text-[10px] font-mono text-neutral-400 hover:text-[#ff8c52] uppercase">Hapus Semua</button>
-            </div>
-            <div id="topic-history-list" class="space-y-1.5 max-h-44 overflow-y-auto pr-1 text-xs font-mono text-neutral-400">
-              <div>Belum ada riwayat perhitungan.</div>
-            </div>
-          </div>
         </div>
 
       </div>
@@ -689,7 +695,10 @@
       const stdPanel = document.getElementById('standard-calc-panel');
       const topicPanel = document.getElementById('topic-workspace-panel');
       const isStd = mode === 'standard';
-      if (stdPanel) stdPanel.classList.toggle('hidden', !isStd);
+      if (stdPanel) {
+        stdPanel.classList.toggle('hidden', !isStd);
+        stdPanel.classList.toggle('topic-mode-hidden', !isStd);
+      }
       if (topicPanel) topicPanel.classList.toggle('hidden', isStd);
     }
 
@@ -4076,51 +4085,48 @@ const RP=rapikan;rapikan=function(l,m){l=RP(l,m).replace(/[—–−]/g,'-');
 #page-3d canvas{height:min(72vh,640px)!important}
 </style>
 
-<!-- FIX FINAL: mode kalkulator dan workspace tidak boleh tampil bersamaan -->
-<style id="calculus-layout-visibility-fix">
-  /* Selector ID + .hidden mengalahkan aturan display:grid!important sebelumnya. */
-  #standard-calc-panel.hidden,
-  #topic-workspace-panel.hidden {
-    display: none !important;
+<style id="calculus-workspace-layout-fix">
+  /* Workspace: input on the left, calculation output on the right. */
+  #topic-workspace-panel.workspace-layout {
+    display: grid !important;
+    grid-template-columns: minmax(320px, 0.82fr) minmax(0, 1.35fr);
+    align-items: start;
+    gap: 18px !important;
+    width: 100%;
   }
-
-  /* Mode materi: input dan hasil berdampingan pada desktop. */
-  @media (min-width: 1024px) {
-    #topic-workspace-panel:not(.hidden) {
-      display: grid !important;
-      grid-template-columns: minmax(300px, 0.92fr) minmax(0, 1.8fr) !important;
-      align-items: start;
-      gap: 16px !important;
-    }
-    #topic-workspace-panel:not(.hidden) > .workspace-input-column {
-      grid-column: 1 !important;
-      min-width: 0;
-    }
-    #topic-workspace-panel:not(.hidden) > .workspace-results-column {
-      grid-column: 2 !important;
-      min-width: 0;
-    }
+  #topic-workspace-panel.workspace-layout.hidden { display: none !important; }
+  #topic-workspace-panel .workspace-input-column,
+  #topic-workspace-panel .workspace-results-column {
+    min-width: 0;
+    width: 100%;
   }
-
-  /* Kalkulator scientific memakai lebar yang nyaman dan tidak ikut grid workspace. */
-  #standard-calc-panel:not(.hidden) {
-    display: block !important;
-    width: min(100%, 920px);
-    margin-inline: auto;
+  #topic-workspace-panel .workspace-input-column > *,
+  #topic-workspace-panel .workspace-results-column > * {
+    min-width: 0;
   }
-
-  /* Tablet/HP: susun vertikal agar kontrol tidak terjepit. */
-  @media (max-width: 1023px) {
-    #topic-workspace-panel:not(.hidden) {
-      display: grid !important;
-      grid-template-columns: minmax(0, 1fr) !important;
-      gap: 12px !important;
-    }
-    #topic-workspace-panel:not(.hidden) > .workspace-input-column,
-    #topic-workspace-panel:not(.hidden) > .workspace-results-column {
-      grid-column: 1 !important;
-      min-width: 0;
-    }
+  #standard-calc-panel.topic-mode-hidden { display: none !important; }
+  #topic-history-panel.history-window { overflow: hidden; }
+  #topic-history-panel .history-window-summary {
+    list-style: none;
+    background: #202020;
+    border-bottom: 1px solid #303030;
+    transition: background .2s ease;
+  }
+  #topic-history-panel .history-window-summary::-webkit-details-marker { display:none; }
+  #topic-history-panel .history-window-summary:hover { background: #28221f; }
+  #topic-history-panel .history-chevron {
+    display: inline-block;
+    color: #ff8c52;
+    transition: transform .2s ease;
+  }
+  #topic-history-panel[open] .history-chevron { transform: rotate(90deg); }
+  #topic-history-panel .history-window-list { padding-top: 12px; }
+  @media (max-width: 900px) {
+    #topic-workspace-panel.workspace-layout { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (min-width: 901px) {
+    #topic-workspace-panel .workspace-input-column { position: relative; }
+    #topic-workspace-panel .workspace-results-column { min-width: 0; }
   }
 </style>
 
