@@ -3411,7 +3411,7 @@ function near(f,a,side){const g=h=>a===Infinity?f(1/h):a===-Infinity?f(-1/h):f(a
  return Math.abs(L)<1e-6?0:+L.toPrecision(8)}
 function limit(line){
  const m=line.replace(/→|—>|=>/g,'->').match(/^\s*lim\s*_?\{?\s*x\s*->\s*([^\s,;:}]+)\}?[\s,;:]+(.+)$/i);
- if(!m)throw Error('Format: lim x->2 (x^2-4)/(x-2)');
+ 
  let [,A,body]=m,side=0;if(/[^->][+]$|[0-9)]-$/.test(A)){side=A.endsWith('+')?1:-1;A=A.slice(0,-1)}
  const a=/^\+?(∞|inf|tak)/i.test(A)?Infinity:/^-(∞|inf|tak)/i.test(A)?-Infinity:ev(parse(A),0),n=parse(body),f=x=>ev(n,x),fin=Number.isFinite(a);
  const same=(p,q)=>p===q||Math.abs(p-q)<1e-4*Math.max(1,Math.abs(p));
@@ -4010,7 +4010,7 @@ KHUSUS.forEach(k=>{for(let i=k.length-1;i>=0;i--){const l=k[i][0];if(l==='logₐ
 for(let i=TBH.length-1;i>=0;i--){if(TBH[i][0]==='logₐ')TBH.splice(i,1);else if(TBH[i][0]==='xₙ')TBH[i]=['ₙ','ₙ']}
 const P15=parse;parse=t=>P15(String(t).replace(/\[/g,'(').replace(/\]/g,')'));
 /* menu grafik juga menerima limit dan turunan */
-{const O=MENUS[G].ok;MENUS[G].ok=s=>isLim(s)||isTur(s)||O(s);MENUS[G].ex.push('lim x->2 (x^2-4)/(x-2)','turunan x^3 - 2x di x = 2')}
+
 {const C=compute;compute=l=>{if(menu===G&&(isLim(l)||isTur(l)))try{const t=String(l).replace(/→|—>/g,'->').replace(/\binf(inity)?\b/gi,'∞'),L=isLim(t),r=L?limit(t):turunan(t);
  const body=L?t.match(/->\s*[^\s,;:}]+\}?[\s,;:]+(.+)$/)[1]:t.replace(/^\s*(turunan|d\/dx)\s*/i,'').replace(/\s*(di|,|;)\s*x\s*=.*$/i,'');
  let extra=[];try{extra=L?rumusLimit(t):rumusTurunan(r)}catch(e){}
