@@ -3471,8 +3471,8 @@ const MENUS=[
  {t:'Pertaksamaan Nilai Mutlak',ok:s=>rel.test(s)&&hasAbs(s),run:ineq,ex:['|x-3| < 5','|x^2-3x| <= 2','2|x-3| - 5 > 3']},
  {t:'Grafik Linear & Parabola',ok:s=>isGraph(s)&&simple(s),run:grafik,ex:['y = x^2 - 4x + 3','2x + 3y = 12','y = x^2-3x+2 ; y = x-1','m = 3 melalui (2,1)']},
  {t:'Grafik Fungsi Lain',ok:s=>isGraph(s)&&/=/.test(s)&&!simple(s),run:grafik,ex:['y = x^3 - 6x^2 + 9x','y = (2x+1)/(x-3)','y = 2 sin(2x)','y = 2^x','y = log_2(x)','y = |x^2-4|','y = cosh x']},
- {t:'Limit Fungsi',ok:isLim,run:limit,ex:['lim x->2 (x^2-4)/(x-2)','lim x->0 sin 5x / tan 3x','lim x->inf (sqrt(x^2+4x) - x)','lim x->0 (sqrt(1+x) - 1)/x']},
- {t:'Turunan & Kontinuitas',ok:s=>!rel.test(s)&&!isLim(s)&&isTur(s),run:turunan,ex:['turunan x^3 + 2x','f(x) = |x-2| di x = 2','turunan sin(x^2)']}
+ {t:'Limit Fungsi',ok:isLim,run:limit,ex:['lim x->0 sin 5x / tan 3x','lim x->inf (sqrt(x^2+4x) - x)','lim x->0 (sqrt(1+x) - 1)/x']},
+ {t:'Turunan & Kontinuitas',ok:s=>!rel.test(s)&&!isLim(s)&&isTur(s),run:turunan,ex:['f(x) = |x-2| di x = 2','turunan sin(x^2)']}
 ];
 let menu=0;
 function compute(line){const M=MENUS[menu];
