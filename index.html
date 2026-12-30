@@ -3411,7 +3411,7 @@ function near(f,a,side){const g=h=>a===Infinity?f(1/h):a===-Infinity?f(-1/h):f(a
  return Math.abs(L)<1e-6?0:+L.toPrecision(8)}
 function limit(line){
  const m=line.replace(/→|—>|=>/g,'->').match(/^\s*lim\s*_?\{?\s*x\s*->\s*([^\s,;:}]+)\}?[\s,;:]+(.+)$/i);
- 
+
  let [,A,body]=m,side=0;if(/[^->][+]$|[0-9)]-$/.test(A)){side=A.endsWith('+')?1:-1;A=A.slice(0,-1)}
  const a=/^\+?(∞|inf|tak)/i.test(A)?Infinity:/^-(∞|inf|tak)/i.test(A)?-Infinity:ev(parse(A),0),n=parse(body),f=x=>ev(n,x),fin=Number.isFinite(a);
  const same=(p,q)=>p===q||Math.abs(p-q)<1e-4*Math.max(1,Math.abs(p));
